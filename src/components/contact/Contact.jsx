@@ -204,7 +204,7 @@ const Contact = () => {
                   <h4>WhatsApp</h4>
                   <h5>+37060414208</h5>
                   <a
-                    href="https://api.whatsapp.com/send?phone=37067513104"
+                    href="https://api.whatsapp.com/send?phone=37060414208"
                     target="_blank"
                     rel="noreferrer"
                   >
