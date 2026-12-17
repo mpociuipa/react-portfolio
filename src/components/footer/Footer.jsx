@@ -28,6 +28,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "Please enter valid email",
     successMsg: "Check your inbox to confirm",
     failMsg: "Subscription failed",
+    rateMsg: "Too many attempts. Please wait.",
     serverErr: "Server error",
   },
   lt: {
@@ -48,6 +49,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "Įveskite teisingą el. paštą",
     successMsg: "Patikrinkite paštą ir patvirtinkite",
     failMsg: "Nepavyko užsiprenumeruoti",
+    rateMsg: "Per daug bandymų. Palaukite.",
     serverErr: "Serverio klaida",
   },
   de: {
@@ -68,6 +70,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "Bitte gültige E-Mail eingeben",
     successMsg: "Bitte im Postfach bestätigen",
     failMsg: "Abonnement fehlgeschlagen",
+    rateMsg: "Zu viele Versuche. Bitte warten.",
     serverErr: "Serverfehler",
   },
   fr: {
@@ -88,6 +91,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "Veuillez entrer un email valide",
     successMsg: "Vérifiez votre boîte mail pour confirmer",
     failMsg: "Échec de l'abonnement",
+    rateMsg: "Trop de tentatives. Veuillez patienter.",
     serverErr: "Erreur serveur",
   },
   it: {
@@ -108,6 +112,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "Inserisci un'email valida",
     successMsg: "Controlla la tua email per confermare",
     failMsg: "Iscrizione fallita",
+    rateMsg: "Troppi tentativi. Attendi.",
     serverErr: "Errore del server",
   },
   es: {
@@ -128,6 +133,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "Por favor ingresa un email válido",
     successMsg: "Revisa tu correo para confirmar",
     failMsg: "Fallo en la suscripción",
+    rateMsg: "Demasiados intentos. Espera.",
     serverErr: "Error del servidor",
   },
   uk: {
@@ -148,6 +154,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "Введіть правильний email",
     successMsg: "Перевірте пошту для підтвердження",
     failMsg: "Помилка підписки",
+    rateMsg: "Забагато спроб. Зачекайте.",
     serverErr: "Помилка сервера",
   },
   zh: {
@@ -160,6 +167,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "请输入有效的电子邮件",
     successMsg: "请查收邮件以确认订阅",
     failMsg: "订阅失败",
+    rateMsg: "尝试次数过多，请稍候。",
     serverErr: "服务器错误",
   },
   ru: {
@@ -180,6 +188,7 @@ const FOOTER_TRANSLATIONS = {
     invalidEmail: "Введите корректный email",
     successMsg: "Проверьте почту для подтверждения",
     failMsg: "Ошибка подписки",
+    rateMsg: "Слишком много попыток. Подождите.",
     serverErr: "Ошибка сервера",
   },
 };
@@ -237,7 +246,13 @@ const Footer = () => {
         setMessage(data.message || t.successMsg);
         setEmail("");
       } else {
-        setMessage(data.message || t.failMsg);
+        setMessage(
+          res.status === 429
+            ? t.rateMsg
+            : res.status === 400
+              ? t.invalidEmail
+              : t.failMsg,
+        );
       }
     } catch {
       setMessage(t.serverErr);
