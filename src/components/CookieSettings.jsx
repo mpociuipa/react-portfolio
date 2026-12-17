@@ -2,9 +2,18 @@ import { useState } from "react";
 import "./styles/cookie.css";
 
 export default function CookieSettings({ close }) {
-  const [analytics, setAnalytics] = useState(false);
+  // Įsikelti esamus pasirinkimus, kad vartotojas matytų ir galėtų ATŠAUKTI.
+  const existing = (() => {
+    try {
+      return JSON.parse(localStorage.getItem("cookiePreferences") || "{}");
+    } catch {
+      return {};
+    }
+  })();
 
-  const [marketing, setMarketing] = useState(false);
+  const [analytics, setAnalytics] = useState(existing.analytics === true);
+
+  const [marketing, setMarketing] = useState(existing.marketing === true);
 
   const save = () => {
     localStorage.setItem(
@@ -66,9 +75,14 @@ export default function CookieSettings({ close }) {
         <br />
         <br />
 
-        <button className="cookie__primary" onClick={save}>
-          Save Preferences
-        </button>
+        <div className="cookie__buttons">
+          <button className="cookie__secondary" onClick={close}>
+            Cancel
+          </button>
+          <button className="cookie__primary" onClick={save}>
+            Save Preferences
+          </button>
+        </div>
       </div>
     </div>
   );

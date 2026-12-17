@@ -12,6 +12,15 @@ export default function CookieBanner() {
     if (!consent) {
       setShow(true);
     }
+
+    // Leisti atšaukti / keisti sutikimą: footerio nuoroda atidaro nustatymus.
+    const openSettings = () => {
+      setShow(true);
+      setShowSettings(true);
+    };
+    window.addEventListener("opencookiesettings", openSettings);
+    return () =>
+      window.removeEventListener("opencookiesettings", openSettings);
   }, []);
 
   const saveConsent = (type) => {

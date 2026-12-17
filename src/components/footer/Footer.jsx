@@ -25,6 +25,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "Subscribe",
     btnLoading: "Sending...",
     copyright: "All rights reserved.",
+    cookieSettings: "Cookie settings",
     invalidEmail: "Please enter valid email",
     successMsg: "Check your inbox to confirm",
     failMsg: "Subscription failed",
@@ -46,6 +47,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "Prenumeruoti",
     btnLoading: "Siunčiama...",
     copyright: "Visos teisės saugomos.",
+    cookieSettings: "Slapukų nustatymai",
     invalidEmail: "Įveskite teisingą el. paštą",
     successMsg: "Patikrinkite paštą ir patvirtinkite",
     failMsg: "Nepavyko užsiprenumeruoti",
@@ -67,6 +69,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "Abonnieren",
     btnLoading: "Senden...",
     copyright: "Alle Rechte vorbehalten.",
+    cookieSettings: "Cookie-Einstellungen",
     invalidEmail: "Bitte gültige E-Mail eingeben",
     successMsg: "Bitte im Postfach bestätigen",
     failMsg: "Abonnement fehlgeschlagen",
@@ -88,6 +91,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "S'abonner",
     btnLoading: "Envoi...",
     copyright: "Tous droits réservés.",
+    cookieSettings: "Paramètres des cookies",
     invalidEmail: "Veuillez entrer un email valide",
     successMsg: "Vérifiez votre boîte mail pour confirmer",
     failMsg: "Échec de l'abonnement",
@@ -109,6 +113,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "Iscriviti",
     btnLoading: "Invio...",
     copyright: "Tutti i diritti riservati.",
+    cookieSettings: "Impostazioni cookie",
     invalidEmail: "Inserisci un'email valida",
     successMsg: "Controlla la tua email per confermare",
     failMsg: "Iscrizione fallita",
@@ -130,6 +135,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "Suscribirse",
     btnLoading: "Enviando...",
     copyright: "Todos los derechos reservados.",
+    cookieSettings: "Configuración de cookies",
     invalidEmail: "Por favor ingresa un email válido",
     successMsg: "Revisa tu correo para confirmar",
     failMsg: "Fallo en la suscripción",
@@ -151,6 +157,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "Підписатися",
     btnLoading: "Надсилання...",
     copyright: "Всі права захищені.",
+    cookieSettings: "Налаштування cookie",
     invalidEmail: "Введіть правильний email",
     successMsg: "Перевірте пошту для підтвердження",
     failMsg: "Помилка підписки",
@@ -164,6 +171,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "订阅",
     btnLoading: "发送中...",
     copyright: "版权所有。",
+    cookieSettings: "Cookie 设置",
     invalidEmail: "请输入有效的电子邮件",
     successMsg: "请查收邮件以确认订阅",
     failMsg: "订阅失败",
@@ -185,6 +193,7 @@ const FOOTER_TRANSLATIONS = {
     btnIdle: "Подписаться",
     btnLoading: "Отправка...",
     copyright: "Все права защищены.",
+    cookieSettings: "Настройки cookie",
     invalidEmail: "Введите корректный email",
     successMsg: "Проверьте почту для подтверждения",
     failMsg: "Ошибка подписки",
@@ -353,6 +362,26 @@ const Footer = () => {
           <small>
             © {new Date().getFullYear()} Mantas Počiuipa. {t.copyright}
           </small>
+          <button
+            type="button"
+            className="footer__cookie-link"
+            onClick={() =>
+              window.dispatchEvent(new Event("opencookiesettings"))
+            }
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              marginTop: "0.4rem",
+              color: "inherit",
+              textDecoration: "underline",
+              cursor: "pointer",
+              font: "inherit",
+              opacity: 0.8,
+            }}
+          >
+            {t.cookieSettings}
+          </button>
         </div>
       </Reveal>
     </footer>
