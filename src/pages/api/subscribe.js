@@ -97,9 +97,7 @@ export default async function handler(req, res) {
     if (!response.ok) {
       // Jau patvirtintas kontaktas — traktuojam kaip sėkmę.
       if (data.code === "duplicate_parameter") {
-        return res
-          .status(200)
-          .json({ success: true, message: "Already subscribed" });
+        return res.status(200).json({ success: true });
       }
       return res
         .status(response.status)
@@ -107,10 +105,8 @@ export default async function handler(req, res) {
     }
 
     // Sėkmė: laiškas išsiųstas, bet prenumerata dar NEpatvirtinta.
-    return res.status(200).json({
-      success: true,
-      message: "Check your inbox to confirm your subscription",
-    });
+    // Žinutės negrąžinam — frontend parodys išverstą t.successMsg.
+    return res.status(200).json({ success: true });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ success: false, message: "Server error" });
