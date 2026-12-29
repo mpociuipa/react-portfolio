@@ -53,18 +53,12 @@ async function fetchCounts() {
 }
 
 async function updateCount(id, delta) {
-  // Pirma gauk dabartinę reikšmę
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/reactions?id=eq.${id}&select=count`,
-    { headers: HEADERS },
-  );
-  const data = await res.json();
-  if (!data || !data[0]) return;
-  const newCount = Math.max(0, data[0].count + delta);
-  await fetch(`${SUPABASE_URL}/rest/v1/reactions?id=eq.${id}`, {
-    method: "PATCH",
+  // Rašymas per serverinę RPC funkciją: atomiška, RLS lentelę saugo,
+  // klientas nebegali rašyti tiesiai ir negali nustatyti savavališkos reikšmės.
+  await fetch(`${SUPABASE_URL}/rest/v1/rpc/adjust_reaction`, {
+    method: "POST",
     headers: HEADERS,
-    body: JSON.stringify({ count: newCount }),
+    body: JSON.stringify({ reaction_id: id, delta }),
   });
 }
 
