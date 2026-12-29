@@ -5,7 +5,6 @@ import "./contact.css";
 import { MdOutlineEmail } from "react-icons/md";
 import { RiMessengerLine } from "react-icons/ri";
 import { BsWhatsapp } from "react-icons/bs";
-import emailjs from "emailjs-com";
 import Reveal from "../animations/Reveal";
 import { Stagger, StaggerItem } from "../animations/Stagger";
 
@@ -135,25 +134,32 @@ const Contact = () => {
 
   const t = CONTACT_T[usePortfolioLanguage()] || CONTACT_T["en"];
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
-    emailjs
-      .sendForm(
-        "service_sq6b9op",
-        "template_k1x5xiq",
-        form.current,
-        "c7gM2rC3G9e3ntxxG",
-      )
-      .then(
-        () => {
-          trackLead(form.current.elements.email.value, "contact");
-          setStatus("success");
-          form.current.reset();
-        },
-        () => {
-          setStatus("error");
-        },
-      );
+    if (status === "sending") return;
+    setStatus("sending");
+
+    const el = form.current.elements;
+    const payload = {
+      name: el.name.value,
+      email: el.email.value,
+      message: el.message.value,
+      company: el.company.value, // honeypot: real users leave this empty
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("request failed");
+      trackLead(el.email.value, "contact");
+      setStatus("success");
+      form.current.reset();
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -225,7 +231,26 @@ const Contact = () => {
               placeholder={t.msgPh}
               required
             ></textarea>
-            <button type="submit" className="btn btn-primary">
+            {/* honeypot: invisible to humans, bots tend to fill every field */}
+            <input
+              type="text"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                left: "-9999px",
+                width: "1px",
+                height: "1px",
+                opacity: 0,
+              }}
+            />
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={status === "sending"}
+            >
               {t.submit}
             </button>
             {status === "success" && (
