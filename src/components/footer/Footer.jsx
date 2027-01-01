@@ -5,7 +5,7 @@ import "./footer.css";
 import { FaLinkedinIn, FaGithub, FaFacebookF } from "react-icons/fa";
 import { FiInstagram } from "react-icons/fi";
 import { IoLogoTwitter } from "react-icons/io";
-import LikeButton from "../like/LikeButton";
+import LikeButton from "../like/l";
 import Reveal from "../animations/Reveal";
 import { Stagger, StaggerItem } from "../animations/Stagger";
 
